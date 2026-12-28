@@ -23,3 +23,8 @@ class PhilipsRemoteEntity(Entity):
             manufacturer="Philips",
             model="BLE Remote",
         )
+
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        if self.device_entry is not None:
+            self.remote.device_id = self.device_entry.id

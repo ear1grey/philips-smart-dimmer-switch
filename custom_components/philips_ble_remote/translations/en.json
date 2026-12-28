@@ -72,6 +72,30 @@
             }
           }
         }
+      },
+      "on": {
+        "name": "On"
+      },
+      "off": {
+        "name": "Off"
+      },
+      "brightness_up": {
+        "name": "Brightness up"
+      },
+      "brightness_down": {
+        "name": "Brightness down"
+      },
+      "button_1": {
+        "name": "Button 1"
+      },
+      "button_2": {
+        "name": "Button 2"
+      },
+      "button_3": {
+        "name": "Button 3"
+      },
+      "button_4": {
+        "name": "Button 4"
       }
     }
   },
