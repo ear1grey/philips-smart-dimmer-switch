@@ -1,0 +1,113 @@
+blueprint:
+  name: Philips BLE Remote - lights
+  description: >
+    Work some lights with a Philips BLE Remote: on, off, and brighter or dimmer,
+    a step at a time or by holding the button. Buttons 1 to 4 do whatever you
+    choose, or nothing.
+
+
+    If the remote is also linked to these lights in the WiZ app, both will act on
+    each press. Use it for other lights, or unlink it there first.
+  domain: automation
+  homeassistant:
+    min_version: 2025.1.0
+  input:
+    remote:
+      name: Remote
+      selector:
+        device:
+          filter:
+            - integration: philips_ble_remote
+    lights:
+      name: Lights
+      selector:
+        target:
+          entity:
+            - domain: light
+    on_brightness:
+      name: Brightness for the on button
+      default: 100
+      selector:
+        number:
+          min: 1
+          max: 100
+          unit_of_measurement: "%"
+    step:
+      name: Brightness step
+      description: >
+        For each press of brighter or dimmer. Holding the button repeats it about
+        three times a second. Dimming to nothing turns the lights off.
+      default: 10
+      selector:
+        number:
+          min: 1
+          max: 50
+          unit_of_measurement: "%"
+    button_1:
+      name: Button 1
+      default: []
+      selector:
+        action: {}
+    button_2:
+      name: Button 2
+      default: []
+      selector:
+        action: {}
+    button_3:
+      name: Button 3
+      default: []
+      selector:
+        action: {}
+    button_4:
+      name: Button 4
+      default: []
+      selector:
+        action: {}
+
+mode: queued
+max: 20
+
+triggers:
+  - trigger: event
+    event_type: philips_ble_remote_button
+    event_data:
+      device_id: !input remote
+
+variables:
+  button: "{{ trigger.event.data.button_name }}"
+  step: !input step
+
+actions:
+  - choose:
+      - conditions: "{{ button == 'on' }}"
+        sequence:
+          - action: light.turn_on
+            target: !input lights
+            data:
+              brightness_pct: !input on_brightness
+      - conditions: "{{ button == 'off' }}"
+        sequence:
+          - action: light.turn_off
+            target: !input lights
+      - conditions: "{{ button == 'brightness_up' }}"
+        sequence:
+          - action: light.turn_on
+            target: !input lights
+            data:
+              brightness_step_pct: "{{ step }}"
+              transition: 0.3
+      - conditions: "{{ button == 'brightness_down' }}"
+        sequence:
+          - action: light.turn_on
+            target: !input lights
+            data:
+              brightness_step_pct: "{{ -step }}"
+              transition: 0.3
+      - conditions: "{{ button == 'button_1' }}"
+        sequence: !input button_1
+      - conditions: "{{ button == 'button_2' }}"
+        sequence: !input button_2
+      - conditions: "{{ button == 'button_3' }}"
+        sequence: !input button_3
+      - conditions: "{{ button == 'button_4' }}"
+        sequence: !input button_4
