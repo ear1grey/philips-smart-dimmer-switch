@@ -2,7 +2,10 @@
   "bluetooth": [
     {
       "manufacturer_id": 1559,
-      "connectable": false
+      "connectable": false,
+      "manufacturer_data_start": [
+        64
+      ]
     }
   ],
   "codeowners": [

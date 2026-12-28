@@ -128,7 +128,7 @@ class PhilipsBleRemoteConfigFlow(ConfigFlow, domain=DOMAIN):
             description_placeholders={
                 "address": self._address,
                 "button": self._press.name,
-                "battery": str(self._press.battery),
+                "battery": "?" if self._press.battery is None else str(self._press.battery),
             },
         )
 

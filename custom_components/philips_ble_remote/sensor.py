@@ -1,4 +1,4 @@
-"""Battery sensor, updated from each press."""
+"""Battery sensor, updated from the first press after a rest."""
 
 from __future__ import annotations
 
@@ -42,5 +42,7 @@ class PhilipsRemoteBattery(PhilipsRemoteEntity, RestoreSensor):
 
     @callback
     def _handle_press(self, press: Press) -> None:
-        self._attr_native_value = press.battery
+        if self.remote.battery is None or self.remote.battery == self._attr_native_value:
+            return
+        self._attr_native_value = self.remote.battery
         self.async_write_ha_state()
